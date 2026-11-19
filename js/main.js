@@ -156,6 +156,20 @@
         role:'My Role: AI Video Creator & Video Editor',
         deliverables:['AI Video Generation','AI Visual Storytelling','Video Editing & Sequencing','Brand Promotional Video','Festival Campaign Content']
       };
+    }else if(category.id==='ai-video-generation-editing'&&project.id==='02'){
+      projectDetails={
+        title:'Elizabeth — Patient Journey Video',
+        description:'Created a patient journey video based on Elizabeth’s story, handling the complete production process from storyboard development and script planning to AI-generated visuals, voice-over creation, video editing, and final assembly.',
+        role:'My Role: AI Video Creator & Video Editor',
+        deliverables:['Storyboard Development','Script Development','AI Image & Video Generation','Voice-Over Creation','Video Editing & Sequencing','Visual Composition','Final Video Production']
+      };
+    }else if(category.id==='ai-video-generation-editing'&&project.id==='03'){
+      projectDetails={
+        title:'Sujata — Patient Journey Video',
+        description:'Created a patient journey video based on Sujata’s story, handling the complete production process from storyboard development and script planning to AI-generated visuals, voice-over creation, video editing, and final assembly.',
+        role:'My Role: AI Video Creator & Video Editor',
+        deliverables:['Storyboard Development','Script Development','AI Image & Video Generation','Voice-Over Creation','Video Editing & Sequencing','Visual Composition','Final Video Production']
+      };
     }else if(category.id==='motion-graphics-video'&&project.id==='02'){
       projectDetails={
         title:'Project 02 | Hype Ball Pen',
