@@ -73,8 +73,8 @@
       </button>
       <button class="service-card" type="button" data-category="architectural-visualization">
         <span class="service-card__number">04 <i></i></span>
-        <span class="service-card__title">Architectural<br>visualization</span>
-        <span class="service-card__description">Detailed 3D spaces and architectural visuals brought to life.</span>
+        <span class="service-card__title">3D Modeling<br>&amp; Rendering</span>
+        <span class="service-card__description">Detailed 3D models and polished renders that bring ideas to life.</span>
         <img src="assets/category-covers/architectural-visualization/cover.jpg" alt="" loading="lazy">
         <span class="service-card__arrow" aria-hidden="true">&rarr;</span>
       </button>
@@ -114,6 +114,7 @@
         <li><img src="assets/img/brand%20logo/flair-creative.webp" alt="Flair Creative"></li>
         <li><img src="assets/img/brand%20logo/hauser-artz.webp" alt="Hauser Artz"></li>
         <li><img class="about__brand-submarine-logo" src="assets/img/brand%20logo/submarine-pen.png" alt="Submarine Pens"></li>
+        <li><img class="about__brand-cipla-logo" src="assets/img/brand%20logo/cipla.png" alt="Cipla"></li>
       </ul>
     </div>
     <div class="skills">
@@ -164,8 +165,8 @@
 </section>
 
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
-  <button class="modal__close" aria-label="Close">&times;</button>
   <div class="modal__inner">
+    <button class="modal__close" aria-label="Close">&times;</button>
     <div class="modal__info">
       <h2 id="modal-title"></h2>
       <p class="modal__role">My role. 3D Product Animator</p>
@@ -177,6 +178,17 @@
     </div>
     <div class="modal__media">
       <video controls playsinline preload="metadata"></video>
+      <div class="modal__image-gallery" hidden>
+        <div class="render-carousel__stage">
+          <img class="render-carousel__image" alt="">
+          <button class="render-carousel__arrow" type="button" data-direction="-1" aria-label="Previous render">&larr;</button>
+          <button class="render-carousel__arrow render-carousel__arrow--next" type="button" data-direction="1" aria-label="Next render">&rarr;</button>
+        </div>
+        <div class="render-carousel__footer">
+          <div class="render-carousel__thumbnails" role="group" aria-label="Render thumbnails"></div>
+          <span class="render-carousel__count" aria-live="polite"></span>
+        </div>
+      </div>
     </div>
   </div>
 </div>

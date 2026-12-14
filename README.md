@@ -6,7 +6,7 @@ Projects are grouped into five categories under [`assets/projects`](assets/proje
 
 Each category's card image is stored separately under `assets/category-covers/<category>/cover.jpg`. Replace that image to change the category card; it is independent from the project gallery covers.
 
-For each project, create the next numbered folder in its category and add:
+For video projects, create the next numbered folder in its category and add:
 
 ```
 assets/projects/<category>/project-01/
@@ -14,7 +14,15 @@ assets/projects/<category>/project-01/
   video.mp4
 ```
 
-Use the next free number, from `project-01` to `project-06`. The cover image and video must use those exact filenames. Recommended cover format is portrait JPG; videos should be MP4 (H.264). Keep videos below 25 MB where possible for faster loading. The gallery labels projects by slot number (for example, “Project 01”).
+For the **3D Modeling & Rendering** gallery, add a 16:9 `cover.jpg` to each numbered project folder. To include more images in that same project's viewer, add sequential files named `image-02.jpg` through `image-08.jpg`. Use 1920 × 1080 JPG images, ideally under 2 MB:
+
+```
+assets/projects/architectural-visualization/project-01/
+  cover.jpg
+  image-02.jpg
+```
+
+Use the next free project number, from `project-01` to `project-06`. Each render tile opens only images in its own folder; replace `cover.jpg` to change the tile and first image. Video covers are recommended in portrait format; videos should be MP4 (H.264). Keep videos below 25 MB where possible for faster loading.
 
 Available category folders:
 

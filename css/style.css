@@ -83,8 +83,6 @@ body.modal-open{overflow:hidden}
 .project-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s}
 .project-tile:hover img{transform:scale(1.045)}
 .project-tile::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#050809eF)}
-.project-tile__index{position:absolute;z-index:1;top:9px;left:9px;font-size:.56rem;letter-spacing:.08em}
-.project-tile__play{position:absolute;z-index:1;left:10px;bottom:54px;width:28px;height:28px;display:grid;place-items:center;border:1px solid #ffffffa0;border-radius:50%;font-size:.7rem}
 .project-tile__name{position:absolute;z-index:1;left:10px;right:8px;bottom:23px;font-size:.68rem;font-weight:600;line-height:1.15}
 .project-tile__category{position:absolute;z-index:1;left:10px;right:8px;bottom:8px;font-size:.48rem;color:#d3d7d7;line-height:1.15}
 .category-empty{grid-column:1/-1;align-self:center;justify-self:center;max-width:460px;padding:30px;text-align:center;color:#c5cccc}
@@ -103,7 +101,8 @@ body.modal-open{overflow:hidden}
 .about__brand-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
 .about__brand-list li{display:grid;place-items:center;aspect-ratio:2/1;min-height:0;padding:10px;background:#fff;border-radius:6px;overflow:hidden}
 .about__brand-list img{width:100%;height:100%;object-fit:contain}
-.about__brand-list .about__brand-submarine-logo{transform:scale(1.1)}
+.about__brand-list .about__brand-submarine-logo{transform:scale(.82)}
+.about__brand-list .about__brand-cipla-logo{transform:scale(.82)}
 .tools{display:grid;grid-template-columns:repeat(2,auto);gap:20px 24px;margin-top:12px;justify-content:start;font-size:.95rem;letter-spacing:.12em}
 .tools li{display:flex;align-items:center;gap:12px}.tools img{width:32px;height:32px;border-radius:8px}
 .skills{grid-column:1/-1;grid-row:2;border-top:1px solid var(--line);margin-top:10px;padding:34px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
@@ -139,9 +138,29 @@ body>.footer{background:#0c0c0c;margin:0;padding:24px var(--pad) 40px;border:0}
 .modal__info .modal__deliverables{list-style:disc;padding-left:1.2em}
 .modal__media{display:flex;justify-content:center}
 .modal__media video{display:block;height:min(84vh,860px);aspect-ratio:auto;width:auto;max-width:100%;border-radius:22px;background:#000;object-fit:contain;box-shadow:0 20px 60px #0009}
+.modal__media video[hidden]{display:none}
+.modal__image-gallery{width:100%}
+.modal__image-gallery[hidden]{display:none}
+.modal__image-gallery--single .render-carousel__arrow{display:none}
+.render-carousel__stage{position:relative;margin-bottom:16px;overflow:hidden;border-radius:12px;background:#050607}
+.render-carousel__image{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.render-carousel__arrow{position:absolute;top:50%;left:10px;transform:translateY(-50%);width:38px;height:38px;display:grid;place-items:center;border:1px solid #ffffff50;border-radius:50%;background:#101416c9;color:#fff;font-size:1.45rem;line-height:1;cursor:pointer}
+.render-carousel__arrow:hover{background:#101416f0}
+.render-carousel__arrow--next{left:auto;right:10px}
+.render-carousel__footer{display:flex;align-items:end;gap:12px;padding:0 4px 2px}
+.render-carousel__thumbnails{display:flex;flex:1;min-width:0;align-items:center;gap:10px;overflow-x:auto;padding:2px 0 5px;scrollbar-width:thin}
+.render-carousel__thumbnails button{flex:0 0 clamp(76px,12vw,150px);aspect-ratio:16/10;padding:0;overflow:hidden;border:2px solid transparent;border-radius:8px;background:#1a1d20;opacity:.82;cursor:pointer}
+.render-carousel__thumbnails button[aria-pressed="true"]{border-color:#e3c33d;opacity:1}
+.render-carousel__thumbnails img{display:block;width:100%;height:100%;object-fit:cover}
+.render-carousel__count{flex:none;padding:0 2px 5px;color:#e5e7e7;font-size:.75rem;letter-spacing:.04em}
 .modal--landscape .modal__inner{max-width:1100px;display:flex;flex-direction:column;gap:clamp(28px,5vw,48px)}
 .modal--landscape .modal__media{order:-1;width:100%}
 .modal--landscape .modal__media video{width:100%;height:auto;max-height:min(84vh,860px)}
+.modal--image .modal__info{display:none}
+.modal--image{align-items:center;justify-content:center;padding:clamp(12px,4vw,48px)}
+.modal--image .modal__inner{position:relative;display:block;width:min(96vw,1120px);max-width:1120px;max-height:96vh;margin:auto;padding:52px clamp(12px,2vw,20px) clamp(12px,2vw,20px);overflow-y:auto;border:1px solid #ffffff35;border-radius:18px;background:linear-gradient(135deg,#14181b,#0d1012);box-shadow:0 24px 80px #000a}
+.modal--image .modal__close{position:absolute;top:6px;right:8px}
+.modal--image .modal__media{display:block;width:100%}
 
 /* reveal */
 .reveal{opacity:0;transform:translateY(24px);transition:.8s}.reveal.in{opacity:1;transform:none}
@@ -194,6 +213,7 @@ body>.footer{background:#0c0c0c;margin:0;padding:24px var(--pad) 40px;border:0}
  .modal__media video{height:min(62vh,560px)}
  .modal--landscape .modal__inner{gap:28px;margin:48px auto 20px}
  .modal--landscape .modal__media video{height:auto;max-height:min(62vh,560px)}
+ .modal--image .modal__inner{max-height:94vh}
 }
 @media(max-width:560px){
  .projects__intro h2{font-size:2.15rem}
@@ -213,6 +233,14 @@ body>.footer{background:#0c0c0c;margin:0;padding:24px var(--pad) 40px;border:0}
  .category-modal__results{grid-template-columns:repeat(2,minmax(0,1fr))}
  .category-modal__footer{margin-top:12px}
  .modal{padding:14px}
+ .modal--image{padding:10px}
+ .modal--image .modal__inner{padding:46px 10px 10px;border-radius:14px}
+ .modal--image .render-carousel__stage{margin-bottom:10px}
+ .render-carousel__arrow{left:7px;width:34px;height:34px}
+ .render-carousel__arrow--next{left:auto;right:7px}
+ .render-carousel__thumbnails{gap:7px}
+ .render-carousel__thumbnails button{flex-basis:clamp(68px,20vw,96px)}
+ .render-carousel__count{font-size:.68rem}
  .modal__media video{width:auto;height:auto;max-width:100%;max-height:58vh;aspect-ratio:auto}
  .modal--landscape .modal__media video{width:100%;height:auto;max-height:58vh}
  .modal__info h2{font-size:1.6rem}
